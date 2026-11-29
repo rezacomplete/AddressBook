@@ -55,7 +55,7 @@ Run all tests with Docker running.
 Build the Docker image.
 
 ```bash
-./gradlew bootBuildImage --imageName=address-book:local
+./gradlew bootBuildImage
 ```
 
 Run the image:

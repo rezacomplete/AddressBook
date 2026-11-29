@@ -47,3 +47,15 @@ tasks.named('bootRun') {
 tasks.named('jar') {
     enabled = false
 }
+
+bootBuildImage {
+    imageName = "catalog-service"
+    environment = ["BP_JVM_VERSION" : "21.*"]
+    docker {
+        publishRegistry {
+            username = project.findProperty("registryUsername")
+            password = project.findProperty("registryToken")
+            url = project.findProperty("registryUrl")
+        }
+    }
+}
