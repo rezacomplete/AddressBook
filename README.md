@@ -35,7 +35,7 @@ The app starts by default on port 8080.
 ## Add a book
 
 ```bash
-curl -i -X POST 'http://localhost:8080/books' \
+curl -i -X POST 'http://localhost:9001/books' \
   -H 'Content-Type: application/json' \
   -d '{"isbn":"9780140328721","title":"Matilda","author":"Roald Dahl","price":12.99,"version":0}'
 ```
