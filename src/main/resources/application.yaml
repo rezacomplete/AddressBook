@@ -1,8 +1,11 @@
 server:
   port: 9001
+  shutdown: graceful
 spring:
   application:
     name: AddressBook
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
   datasource:
     url: jdbc:postgresql://localhost:5432/polardb_catalog
     username: user
