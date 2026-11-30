@@ -1,6 +1,7 @@
 package com.example.AddressBook.service;
 
 import com.example.AddressBook.exception.BookAlreadyExistsException;
+import com.example.AddressBook.exception.BookNotFoundException;
 import com.example.AddressBook.model.Book;
 import com.example.AddressBook.repository.BookRepository;
 import org.springframework.stereotype.Service;
@@ -12,6 +13,26 @@ public class BookService  {
 
     public BookService(BookRepository bookRepository) {
         this.bookRepository = bookRepository;
+    }
+
+    public Iterable<Book> viewBookList() {
+        return bookRepository.findAll();
+    }
+
+    public Book viewBookDetails(String isbn) {
+        return bookRepository.findByIsbn(isbn)
+                .orElseThrow(() -> new BookNotFoundException(isbn));
+    }
+
+    public Book addBookToCatalog(Book book) {
+        if (bookRepository.existsByIsbn(book.isbn())) {
+            throw new BookAlreadyExistsException(book.isbn());
+        }
+        return bookRepository.save(book);
+    }
+
+    public void removeBookFromCatalog(String isbn) {
+        bookRepository.deleteByIsbn(isbn);
     }
 
     public Book editBookDetails(String isbn, Book book) {
@@ -29,12 +50,5 @@ public class BookService  {
                     return bookRepository.save(bookToUpdate);
                 })
                 .orElseGet(() -> addBookToCatalog(book));
-    }
-
-    public Book addBookToCatalog(Book book) {
-        if (bookRepository.existsByIsbn(book.isbn())) {
-            throw new BookAlreadyExistsException(book.isbn());
-        }
-        return bookRepository.save(book);
     }
 }
