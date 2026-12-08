@@ -63,3 +63,10 @@ Run the image:
 ```bash
 docker run --rm -p 8080:8080 address-book:local
 ```
+
+Load docker image into minikube:
+
+```bash
+docker save catalog-service:latest | minikube -p polar image load -
+minikube -p polar image ls | grep catalog-service
+```
