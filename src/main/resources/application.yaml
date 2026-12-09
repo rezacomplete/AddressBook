@@ -2,6 +2,10 @@ server:
   port: 9001
   shutdown: graceful
 spring:
+  security:
+    oauth2:
+      jwt:
+        issuer-uri: http://localhost:8080/realms/PolarBookshop
   application:
     name: AddressBook
   lifecycle:
