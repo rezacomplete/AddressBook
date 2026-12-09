@@ -4,8 +4,9 @@ server:
 spring:
   security:
     oauth2:
-      jwt:
-        issuer-uri: http://localhost:8080/realms/PolarBookshop
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/PolarBookshop
   application:
     name: AddressBook
   lifecycle:
