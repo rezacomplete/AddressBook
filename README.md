@@ -32,6 +32,12 @@ To run the packaged application, use `java -jar build/libs/AddressBook-0.0.1-SNA
 
 The app starts by default on port 8080.
 
+## List books
+
+```bash
+curl -i -X GET 'http://localhost:9001/books'
+```
+
 ## Add a book
 
 ```bash
