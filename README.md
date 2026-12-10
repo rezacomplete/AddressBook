@@ -76,3 +76,11 @@ Load docker image into minikube:
 docker save catalog-service:latest | minikube -p polar image load -
 minikube -p polar image ls | grep catalog-service
 ```
+
+```bash
+curl http://localhost:9001/actuator/health/liveness | jq
+```
+
+```bash
+curl http://localhost:9001/actuator/health/readiness | jq
+```
