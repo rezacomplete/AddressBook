@@ -35,7 +35,7 @@ The app starts by default on port 8080.
 ## List books
 
 ```bash
-curl -i -X GET 'http://localhost:9001/books'
+curl -i -X GET 'http://localhost:9001/books | jq'
 ```
 
 ## Add a book
