@@ -19,5 +19,11 @@ spring:
       connection-timeout: 2000
       maximum-pool-size: 5
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
 polar:
   greeting: Welcome to the app from the default configuration (application.yml)
