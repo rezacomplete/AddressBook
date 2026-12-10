@@ -16,6 +16,13 @@ repositories {
     mavenCentral()
 }
 
+ext {
+    set('otelVersion', "1.33.3")
+    set('springCloudVersion', "2021.0.9")
+    set('testcontainersVersion', "1.19.8")
+    set('testKeycloakVersion', "3.3.1")
+}
+
 dependencies {
     implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
     implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
@@ -28,8 +35,10 @@ dependencies {
 
     developmentOnly platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
     runtimeOnly 'org.postgresql:postgresql'
     runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+    runtimeOnly "io.opentelemetry.javaagent:opentelemetry-javaagent:${otelVersion}"
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-data-jdbc-test'
